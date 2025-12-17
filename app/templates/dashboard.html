@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <!-- Main Customer Table -->
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h3 mb-0 text-gray-800"><i class="fas fa-users me-2 text-primary"></i>Customer Portfolio</h2>
+            <span class="badge bg-primary rounded-pill">{{ customers|length }} Active Customers</span>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Customer Name</th>
+                                <th>Industry</th>
+                                <th>Risk Rating</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for customer in customers %}
+                            <tr>
+                                <td class="ps-4 fw-bold">{{ customer.name }}</td>
+                                <td><span class="badge bg-light text-dark border">{{ customer.industry }}</span></td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="fw-bold me-2">{{ customer.risk_rating }}</span>
+                                        <!-- Progress bar visual -->
+                                        <div class="progress" style="height: 6px; width: 60px;">
+                                            <div class="progress-bar {% if customer.risk_rating > 4 %}bg-danger{% elif customer.risk_rating > 2.5 %}bg-warning{% else %}bg-success{% endif %}"
+                                                role="progressbar"
+                                                style="width: {{ (customer.risk_rating / 5 * 100)|round|int }}%">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if customer.risk_rating > 4.0 %}
+                                    <span class="badge bg-danger"><i class="fas fa-exclamation-circle me-1"></i>High
+                                        Risk</span>
+                                    {% elif customer.risk_rating > 2.5 %}
+                                    <span class="badge bg-warning text-dark"><i
+                                            class="fas fa-exclamation-triangle me-1"></i>Watch</span>
+                                    {% else %}
+                                    <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Safe</span>
+                                    {% endif %}
+                                </td>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="col-lg-4">
+        <h4 class="h5 mb-3 text-gray-800"><i class="fas fa-history me-2 text-secondary"></i>Recent Activity</h4>
+
+        <!-- Transaction List -->
+        <div class="card shadow-sm mb-4">
+            <div class="list-group list-group-flush">
+                {% if transactions %}
+                {% for txn in transactions %}
+                <div class="list-group-item p-3">
+                    <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                        <h6 class="mb-0 text-dark fw-bold">${{ "{:,.2f}".format(txn.amount) }}</h6>
+                        <small class="text-muted">{{ txn.date.strftime('%b %d') }}</small>
+                    </div>
+                    <div class="d-flex justify-content-between small">
+                        <span class="text-muted">Instrument #{{ txn.instrument_id }}</span>
+                        <span class="text-success"><i class="fas fa-arrow-down me-1"></i>Inflow</span>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="list-group-item p-4 text-center text-muted">No recent transactions</div>
+                {% endif %}
+            </div>
+
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

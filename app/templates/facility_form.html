@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-file-contract me-2"></i>New Facility Application</h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted mb-4">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Apply for a new credit facility. The system will automatically perform an AI Risk Check before
+                    approval.
+                </p>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Customer</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user-tie"></i></span>
+                            <select name="customer_id" class="form-select" required>
+                                <option value="" disabled selected>Select a customer...</option>
+                                {% for c in customers %}
+                                <option value="{{ c.id }}">
+                                    {{ c.name }} (Risk: {{ c.risk_rating }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Facility Amount</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input type="number" name="amount" class="form-control" placeholder="1,000,000" min="1000"
+                                step="1000" required>
+                        </div>
+                        <div class="form-text">Enter the requested credit limit.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Facility Type</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-tag"></i></span>
+                            <select name="type" class="form-select">
+                                <option value="Term Loan">Term Loan</option>
+                                <option value="Revolver">Revolving Credit Line</option>
+                                <option value="Letter of Credit">Letter of Credit</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <button type="submit" class="btn btn-success w-100 btn-lg shadow-sm">
+                        <i class="fas fa-check-circle me-2"></i>Submit Application
+                    </button>
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('main.dashboard') }}" class="text-decoration-none text-muted">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
